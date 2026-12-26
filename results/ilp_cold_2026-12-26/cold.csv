@@ -1,0 +1,11 @@
+objective,seed,tls_value,status,value,dual_bound,time_s,strongly_stable
+cost,7000,496,Time limit reached,490,452.0,900.1,True
+cost,7001,525,Time limit reached,513,468.0,900.3,True
+cost,7002,505,Time limit reached,463,419.0,900.0,True
+cost,7003,489,Time limit reached,452,343.0,903.6,True
+cost,7004,519,Time limit reached,500,414.0,900.0,True
+cost,7005,456,Time limit reached,438,409.0,902.6,True
+cost,7006,483,Time limit reached,7904,265.0,900.0,True
+cost,7007,394,Time limit reached,368,344.0,900.0,True
+cost,7008,553,Time limit reached,529,500.0,900.0,True
+cost,7009,482,Time limit reached,461,427.0,900.0,True

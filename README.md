@@ -50,7 +50,7 @@ The table follows Table S12 of the Supplementary Material (folders below `result
 | Structural checks (Sect. S5) | `rerun_2026-11-04/verify/`, `code/tools/ta_theory_check.py`, `code/tss/test_basic.py`, `code/tss/test_algorithms.py` |
 | Tables 2 and 4, Tables S9–S10 (scenarios, quality S1–S4) | `rerun_2026-11-04/ladder_*`, `quality_*`, `tabu_fix/`; S4: `ext_2026-11-09/E1E3_quality_S4_*`; ILP in cut-off form: `cutoff_2026-11-14/cutq_*`; statistics: `unify_2026-11-10/`, `unify_cutoff/` |
 | Table 3 (thresholds versus quotas) | `ext_2026-11-09/e10_*`, `E10_tests.csv`; extended moves ("quota+"): `quota_add_2026-12-24/` |
-| ILP without starting solution (Sect. 5.3) | `ext_2026-11-09/e11*` |
+| ILP without starting solution (Sect. 5.3) | `ext_2026-11-09/e11*`; cut-off form: `ilp_cold_2026-12-26/` |
 | LNS-ILP (Sect. 5.3), Fig. S1 (anytime) | `lnscut_2026-11-14/`; `ext2_2026-11-09/anytime_*`, `e12_*` |
 | Tables S3–S4 (scale, incremental evaluation) | `rerun_2026-11-04/scale_*`, `incr/`; `timing_idle_2026-11-13/` |
 | Table S5 (ILP formulations) | `ext2_2026-11-09/b8_*`, `cutoff_2026-11-14/`, `chain_2026-11-11/` |
@@ -77,7 +77,7 @@ cd code/tss
 ../../.venv/bin/python nat26.py rule2026 5 300            # 2026-rule instances, 5 seeds, ILP limit 300 s
 ```
 
-The folders `ext_2026-11-09`, `ext2_2026-11-09`, `lnscut_2026-11-14`, `cutoff_2026-11-14` and `review_2026-11-13` contain the exact commands of their runs (`run_one.sh`, `jobs.txt`); `chain_2026-11-11`, `timing_idle_2026-11-13`, `unify_2026-11-10` and `quota_add_2026-12-24` contain the scripts that produced them; `rerun_2026-11-04` was produced by the drivers in `code/tss/`. Running times depend on the machine and on parallel load (see the paragraph "Environment and statistics", Sect. 5.1 of the article).
+The folders `ext_2026-11-09`, `ext2_2026-11-09`, `lnscut_2026-11-14`, `cutoff_2026-11-14` and `review_2026-11-13` contain the exact commands of their runs (`run_one.sh`, `jobs.txt`); `chain_2026-11-11`, `timing_idle_2026-11-13`, `unify_2026-11-10`, `quota_add_2026-12-24` and `ilp_cold_2026-12-26` contain the scripts that produced them; `rerun_2026-11-04` was produced by the drivers in `code/tss/`. Running times depend on the machine and on parallel load (see the paragraph "Environment and statistics", Sect. 5.1 of the article).
 
 ## Quota-space search with seat-adding moves
 
