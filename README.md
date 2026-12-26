@@ -1,4 +1,4 @@
-# TSS-for-HR-HT: Threshold Space Search for strongly stable matchings with ties
+# TSS-for-HRT: Threshold Space Search for strongly stable matchings with ties
 
 Code, instances and raw results for
 
@@ -75,6 +75,10 @@ cd code/tss
 
 Each `results/<run>/run_one.sh` and `jobs.txt` give the exact commands of that run. Running times depend on the machine and on parallel load (see the Computational environment paragraph of the article).
 
+## Quota-space search with seat-adding moves
+
+`code/tss/qsearch_add.cpp` and `results/quota_add_2026-12-24/` contain the experiment of Sect. 5.2 ("Extended moves", Table 3, column "quota+"). See `results/quota_add_2026-12-24/README.md` for build and run instructions.
+
 ## Citation
 
 If you use this code, please cite the article above.
@@ -82,7 +86,3 @@ If you use this code, please cite the article above.
 ## Licence
 
 Code: MIT licence (see `LICENSE`). Data and results: CC BY 4.0. The regulation in `data/regulations/` is a public document of the Ministry of Education and Training of Vietnam.
-
-## Quota-space search with seat-adding moves
-
-`code/tss/qsearch_add.cpp` and `results/quota_add_2026-12-24/` contain the experiment of Sect. 5.2 ("Extended moves", Table 3, column "quota+"). See `results/quota_add_2026-12-24/README.md` for build and run instructions.
