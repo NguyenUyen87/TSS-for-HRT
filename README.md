@@ -2,7 +2,7 @@
 
 Code, instances and raw results for
 
-> U. T. Nguyen and S. X. Tran, *Fair seats at minimum cost: Equal treatment of tied applicants in centralised admissions*. Submitted to Operations Research Perspectives. Manuscript submitted for publication, 2026.
+> U. T. Nguyen and S. X. Tran, *Fair seats at minimum cost: Equal treatment of tied applicants in centralised admissions*. Manuscript submitted for publication, 2026.
 
 The setting is the Hospitals/Residents problem with ties on the hospital side (HR-HT). When no strongly stable matching exists, quotas must be raised; we minimise the maximum increase (MinMax) or a weighted increase (MinSum-Cost), and we study capacity transfer under a fixed total capacity.
 
