@@ -1,9 +1,9 @@
-"""Checks that the code implements Algorithms 1-4 of the article as stated and reproduces the stored results.  usage: python test_algorithms.py [path/to/results] [nseeds]
+"""Checks that the code implements Algorithms 1-2 of the article and Algorithms S2-S3 of the Supplementary Material as stated and reproduces the stored results.  usage: python test_algorithms.py [path/to/results] [nseeds]
   1. Running example (Example 2) and its trace table: p = q gives phi_max = (2,1,2); the move
      p(h1) <- 2, evaluated by EvalRaise, proposes one tie, moves one resident and gives (1,2,2).
   2. Algorithm 1 is order independent (Theorem 3): random initial worklist orders give the same state.
-  3. EvalRaise (Algorithm 3) equals a run from scratch and leaves the state unchanged (Proposition 4).
-  4. TLS (Algorithm 4) returns the same solution with incremental and with scratch evaluation.
+  3. EvalRaise (Algorithm S3) equals a run from scratch and leaves the state unchanged (Proposition 4).
+  4. TLS (Algorithm 2) returns the same solution with incremental and with scratch evaluation.
   5. If a results folder is given: TLS, TLS-T, greedy, SA, tabu search and ILS reproduce the stored raw
      results of S1 and S2 (value and number of evaluations) exactly."""
 import sys, os, csv, random
@@ -12,7 +12,7 @@ from meta import tls_t, greedy, sa, tabu, ils
 
 # ---------------------------------------------------------------- 1. running example
 def running_example():
-    # residents r1..r5 = 0..4, hospitals h1..h8 = 0..7 (Table 3 of the article)
+    # residents r1..r5 = 0..4, hospitals h1..h8 = 0..7 (Example 2 and Fig. 2 of the article)
     rlist = [[1, 2], [0, 7], [0, 3], [3, 5], [3, 6, 4]]
     ties = [[[1], [2]], [[0]], [[0]], [[4, 2, 3]], [[4]], [[3]], [[4]], [[1]]]
     return make_inst(rlist, ties, [1] * 8)

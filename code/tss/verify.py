@@ -57,7 +57,7 @@ for I in insts:
         J = dict(I, ties=strict); sj = TA(J).solve(q)
         rec('NEG weakly stable matching flagged as not SS', not strongly_stable(I, sj.M, q))
 
-# Theorem 5 on optimal augmentations from the ILP (MinMax and MinSum-Cost), and Prop. 7(b)
+# Theorem 5 on optimal augmentations from the ILP (MinMax and MinSum-Cost), and Remark 3 (cost bound)
 for n, seeds in ((100, 15), (400, 15), (1600, 5)):
     for s in range(seeds):
         I = gen_admission(n, 30000 + s); q = I['q']; s0 = TA(I).solve(q)

@@ -198,7 +198,7 @@ def multistart_tls(I, phi, budget, seed=0, spread=2, time_limit=INF, trace=None)
 
 # ======================================================================= E12: LNS-ILP
 def lns_ilp(I, phi, objective, start_p, time_budget=900, cluster=20, sub_limit=30, seed=0, trace=None, form='compact'):
-    """LNS-ILP (article, Algorithm 5). Each iteration: pick an overflowing program h0 with probability proportional
+    """LNS-ILP (Supplementary Material, Algorithm S1). Each iteration: pick an overflowing program h0 with probability proportional
     to c(h0) * (n(h0) - q(h0)) for MinSum-Cost and to (n(h0) - q(h0))^2 for MinMax; grow the cluster K breadth-first
     from h0 by adding, in random order, the programs listed by the residents of the ties t-1, t, t+1 of each program
     in K (t = its last admitted tie) until |K| = cluster; fix y_{h,t} = [t <= last admitted tie] for h outside K;

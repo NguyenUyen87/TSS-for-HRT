@@ -1,6 +1,6 @@
-"""Methods of Threshold Space Search (article, Algorithm 2 and Table 2), all sharing one evaluator with an
+"""Methods of Threshold Space Search (Supplementary Material, Algorithm S2 and Table S13), all sharing one evaluator with an
 evaluation counter: TLS-T (targeted), simulated annealing, tabu search, ILS and threshold greedy.
-Raising moves are evaluated incrementally (Algorithm 3, Proposition 4), lowering moves from scratch.
+Raising moves are evaluated incrementally (Algorithm S3, Proposition 4), lowering moves from scratch.
 
   method   neighbourhood N(p)                       acceptance A                              evaluation
   greedy   p + s e_h, s in {1,2,3}, random order     first improving move                      incremental
@@ -12,7 +12,7 @@ Raising moves are evaluated incrementally (Algorithm 3, Proposition 4), lowering
                                                      h is tabu for `tenure` iterations
   ILS      descend as TLS; perturb the best p by     restart every perturbation from the best   raises incremental,
            raising up to k = 5 thresholds in H_P(S)  solution found                             perturbation from scratch
-(TLS itself is fs.tls, Algorithm 4.) Lowering moves keep p >= q; raising moves need k(h) < L_h."""
+(TLS itself is fs.tls, Algorithm 2 of the article.) Lowering moves keep p >= q; raising moves need k(h) < L_h."""
 import math, random, time
 from fs import TA, inc, phi_max, phi_cost, eval_raise
 
@@ -20,7 +20,7 @@ def scal(v):  # lexicographic tuple -> scalar in primary units (for SA acceptanc
     return v[0] + sum(x * 1e-4 ** (i + 1) for i, x in enumerate(v[1:]))
 
 class Searcher:
-    """State of Algorithm 2: the TA state of the current p, the best solution found and the evaluation budget.
+    """State of Algorithm S2: the TA state of the current p, the best solution found and the evaluation budget.
     Evaluates moves (h, s) with s in {+-1,+-2,+-3}: raises by resumption (lines 4-5), lowers from scratch
     (lines 6-7). No move is checked for stability or feasibility: every state is TA(G, q, p) (Lemma 1)."""
     def __init__(self, I, phi, budget, time_limit=float('inf')):
@@ -44,7 +44,7 @@ class Searcher:
     def evaluate(self, h, s):
         self.evals += 1
         if s > 0:
-            return eval_raise(self.I, self.st, h, s, self.phi)          # Algorithm 3
+            return eval_raise(self.I, self.st, h, s, self.phi)          # Algorithm S3
         p2 = list(self.p); p2[h] += s
         return self.phi(self.I, TA(self.I).solve(p2).load)
 
@@ -74,7 +74,7 @@ def targeted_hospitals(I, st):
     return tgt
 
 def tls_t(I, phi, time_limit=float('inf')):
-    """TLS-T (Algorithm 4 with C = H_T(S)): scan the active hospitals of H_T(S) first and fall back to all
+    """TLS-T (Algorithm 2 with C = H_T(S)): scan the active hospitals of H_T(S) first and fall back to all
     active hospitals only if no targeted move improves. H_T(S) is scanned in the iteration order of a Python
     set of ints, which is deterministic; ties between equally good moves go to the first one scanned."""
     S = Searcher(I, phi, float('inf'), time_limit)

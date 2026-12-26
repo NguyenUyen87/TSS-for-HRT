@@ -1,4 +1,4 @@
-"""E13: analytical model for the extra seats as a function of the score granularity g (boundary-tie model, Sect. 5.6 of the article).
+"""E13: analytical model for the extra seats as a function of the score granularity g (boundary-tie model, Fig. 3 and Sect. 5.5 of the article).
 For each market (seed, n) we estimate, at g = 1, the density lambda_h (applicants per point) of the applicants that
 still compete for program h around its cut-off: residents in the ties t*-2..t*+2 of h (t* = last tie proposed by
 the MinSum algorithm) who are not matched to a program they prefer to h. With the same seed the market is identical

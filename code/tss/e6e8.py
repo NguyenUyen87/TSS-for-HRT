@@ -1,5 +1,5 @@
-"""Admission rules with fixed quotas (Sect. 5.7 of the article): student-proposing deferred acceptance with
-single tie-breaking (STB), the Vietnamese tie-breaking rule and the Hungarian rule, and the metrics of Table 11.
+"""Admission rules with fixed quotas (Sect. 5.6 of the article): student-proposing deferred acceptance with
+single tie-breaking (STB), the Vietnamese tie-breaking rule and the Hungarian rule, and the metrics of Table S14 (Supplementary Material).
 usage: python e6e8.py e8 <S1|S2> <nseeds>"""
 import sys, csv, random
 from fs import *

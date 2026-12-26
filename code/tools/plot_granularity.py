@@ -1,4 +1,4 @@
-"""Draw Fig. 1 (score granularity) as a vector PDF.
+"""Draw Fig. S2 of the Supplementary Material (score granularity) as a vector PDF.
 Input: either per-instance raw results (columns g,n,no_ssm,extra_pct; no_ssm in {0,1})
        or aggregated values (columns n,g,no_ssm_pct,extra_pct), e.g. results/fig1_granularity_digitized.csv.
 Usage (from the package root): python code/tools/plot_granularity.py results/fig1_granularity_digitized.csv paper/figures/fig_granularity.pdf"""

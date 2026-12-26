@@ -3,12 +3,12 @@
 Correspondence with the article:
   gen_admission ........ instance generator (Sect. 5.1)
   TA.run / TA.solve .... Algorithm 1, threshold algorithm with a worklist of hospitals
-  eval_raise ........... Algorithm 3, EvalRaise: incremental evaluation with an undo log (Prop. 4, Remark 4)
-  tls .................. Algorithm 4, threshold local search (TLS); TLS-T is meta.tls_t
-  phi_max, phi_cost .... lexicographic objectives phi_max and phi_cost (Sect. 4)
+  eval_raise ........... Algorithm S3, EvalRaise: incremental evaluation with an undo log (Proposition 4)
+  tls .................. Algorithm 2, threshold local search (TLS); TLS-T is meta.tls_t
+  phi_max, phi_cost .... lexicographic objectives phi_max and phi_cost (Sect. 3.1, Table 1)
   ilp .................. integer program (1)-(3), model as written; ext2.Model has the other forms
   transfer_ilp ......... capacity transfer (4)-(8), two stages, optional delta bound
-  strongly_stable ...... independent checker of Definition 1 (Sect. 5.2)
+  strongly_stable ...... independent checker of Definition 1 (Sect. 5.1; Supplementary Material, Sect. S5)
 test_algorithms.py checks these functions against the article and against the stored raw results."""
 import math, random, time
 import numpy as np
@@ -18,7 +18,7 @@ def gen_admission(n, seed, g=0.25, H=None, lmin=3, lmax=6, spread=3.2, pscale=1.
     rng = np.random.default_rng(seed)
     H = H or max(1, n // 20)
     a = rng.normal(size=n)
-    combo = rng.integers(0, 5, size=H) % ncomb             # ncomb < 5: fewer subject combinations, same market (Online Resource 1, Sect. S2)
+    combo = rng.integers(0, 5, size=H) % ncomb             # ncomb < 5: fewer subject combinations, same market (Supplementary Material, Sect. S7)
     eps = rng.normal(size=(n, 5))
     bonus = rng.choice([0, .25, .5, .75], p=[.7, .15, .1, .05], size=n)
     raw = 21 + spread * (0.8 * a[:, None] + 0.6 * eps) + bonus[:, None]
@@ -99,7 +99,7 @@ class TA:
         self.p = list(p); self.run(range(self.I['m'])); return self
 
     def undo(self):
-        """Revert the changes recorded in the log, in reverse order (Algorithm 3, line 4)."""
+        """Revert the changes recorded in the log, in reverse order (Algorithm S3, line 4)."""
         k, M, load = self.k, self.M, self.load
         for typ, a, b in reversed(self.log):
             if typ == 0: k[a] = b
@@ -121,7 +121,7 @@ def phi_cost(I, load):
 def ta_scratch(I, p):
     return TA(I).solve(p)
 
-# ---------------------------------------------------------------- Algorithm 3: EvalRaise
+# ---------------------------------------------------------------- Algorithm S3: EvalRaise
 def eval_raise(I, st, h, s, phi):
     """phi of TA(G, q, p + s e_h), evaluated by resuming the final state `st` of TA(G, q, p) (Proposition 4).
     All hospitals other than h are stopped, so the resumed run starts with Q = {h}. Cost: O(1 + |E_Delta|)
@@ -133,9 +133,9 @@ def eval_raise(I, st, h, s, phi):
     st.undo(); st.p[h] = old                                   # line 4
     return v
 
-# ---------------------------------------------------------------- Algorithm 4: TLS
+# ---------------------------------------------------------------- Algorithm 2: TLS
 def tls(I, phi, incremental=True, steps=(1, 2, 3), time_limit=float('inf')):
-    """Threshold local search (Algorithm 4). Start p = q (the MinSum algorithm); best-improvement moves
+    """Threshold local search (Algorithm 2). Start p = q (the MinSum algorithm); best-improvement moves
     p(h) += s, s in `steps`, over the active hospitals (k(h) < L_h). Moves are scanned by hospital index and
     then by s, and only a strictly better value replaces the incumbent, so ties are broken by the smaller
     index and then by the smaller step. The chosen move is committed by resuming the run (Proposition 4).
@@ -151,7 +151,7 @@ def tls(I, phi, incremental=True, steps=(1, 2, 3), time_limit=float('inf')):
             for s in steps:
                 pp = p[h] + s
                 if incremental:
-                    v = eval_raise(I, st, h, s, phi)                       # Algorithm 3
+                    v = eval_raise(I, st, h, s, phi)                       # Algorithm S3
                 else:
                     p2 = p[:]; p2[h] = pp; v = phi(I, ta_scratch(I, p2).load)
                 evals += 1
