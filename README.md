@@ -82,3 +82,7 @@ If you use this code, please cite the article above.
 ## Licence
 
 Code: MIT licence (see `LICENSE`). Data and results: CC BY 4.0. The regulation in `data/regulations/` is a public document of the Ministry of Education and Training of Vietnam.
+
+## Quota-space search with seat-adding moves
+
+`code/tss/qsearch_add.cpp` and `results/quota_add_2026-12-24/` contain the experiment of Sect. 5.2 ("Extended moves", Table 3, column "quota+"). See `results/quota_add_2026-12-24/README.md` for build and run instructions.
