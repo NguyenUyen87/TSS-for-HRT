@@ -8,6 +8,8 @@ The setting is the Hospitals/Residents problem with ties on the hospital side (H
 
 Threshold Space Search (TSS) keeps a vector of proposal thresholds instead of a quota vector and evaluates it by the threshold algorithm TA. Every threshold vector yields a strongly stable augmentation, so no stability check is needed, and raising a threshold can be evaluated incrementally. Threshold local search (TLS), tabu search, simulated annealing, ILS and the matheuristic LNS-ILP are TSS methods.
 
+Names: the code and result files use short forms that the article spells out: TSS = threshold search, SA = simulated annealing, ILS = iterated local search, LNS-ILP = cluster re-optimisation, STB = lottery, Transfer = capacity transfer.
+
 All instances are **synthetic**. They are generated from the seeds given below and calibrated only to aggregate public statistics (the 2026 national percentile tables in `data/moet2026/`) and to Circular 06/2026/TT-BGDĐT (`data/regulations/`). The repository contains no personal or institutional data.
 
 ## Algorithms of the article
@@ -55,7 +57,7 @@ The table follows Table S12 of the Supplementary Material (folders below `result
 | Tables S3–S4 (scale, incremental evaluation) | `rerun_2026-11-04/scale_*`, `incr/`; `timing_idle_2026-11-13/` |
 | Table S5 (ILP formulations) | `ext2_2026-11-09/b8_*`, `cutoff_2026-11-14/`, `chain_2026-11-11/` |
 | Fig. S2, Table S1 (granularity, sensitivity) | `rerun_2026-11-04/gran/`; `unify_2026-11-10/table2_and_sens.py` |
-| Fig. 3 (boundary-tie model) | `ext_2026-11-09/e13/` |
+| Fig. 3 (boundary-tie model) | `ext_2026-11-09/e13/`; exact form of eq. (7): `e13_exact_2026-12-29/` |
 | Table 5, Sect. S6 (2026 rules) | `rerun_2026-11-04/nat26_*`, `review_2026-11-13/merged/` |
 | Tables S14 and S2 (Transfer) | `rerun_2026-11-04/transfer_*`; `review_2026-11-13/` (`E7_delta_*`, `transfer_S1_redo/`); `cutoff_2026-11-14/transfer_cut_*` |
 | Table 6 (fixed or budgeted capacity) | `rerun_2026-11-04/e8_*`; `ext_2026-11-09/E14_all.csv`, `e14_*`, `e11_*`; `ext2_2026-11-09/f3e6_*`; `review_2026-11-13/e14lite_*` |
@@ -67,7 +69,7 @@ Seeds: S1–S4 7000+, S5 7100+, S6 7200+; granularity 40000+; sensitivity 50000+
 
 ## Environment and usage
 
-Python ≥ 3.11 (results produced with Python 3.13), packages in `code/tss/requirements.txt` (HiGHS via `highspy` 1.15.1).
+Python ≥ 3.11 (results produced with Python 3.13 and NumPy 2.5), packages in `code/tss/requirements.txt` (HiGHS via `highspy` 1.15.1). Exception: the runs of the cut-off form without a starting solution in `results/ilp_cold_2026-12-26/` used HiGHS 1.16.1 on a two-core Linux server (Sect. 5.3 of the article).
 
 ```
 python3 -m venv .venv && .venv/bin/pip install -r code/tss/requirements.txt
