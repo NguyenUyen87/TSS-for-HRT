@@ -1,5 +1,5 @@
 """Adds pred_no_ssm_exact to e13_model.csv: P(extra seats needed) = 1 - prod_h (1 - exp(-lambda_h g)) / (lambda_h g)
-(eq. (7) of the article). Densities are recomputed at g = 1; the old column pred_no_ssm is reproduced as a check."""
+(eq. (4) of the article). Densities are recomputed at g = 1; the old column pred_no_ssm is reproduced as a check."""
 import sys, os, math
 import pandas as pd
 here = os.path.dirname(os.path.abspath(__file__))

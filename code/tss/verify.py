@@ -47,7 +47,7 @@ for I in insts:
         rec('T3 monotonicity k*(p)<=k*(p\')', all(a <= b for a, b in zip(st.k, st2.k)))
         w = TA(I); w.k, w.M, w.load, w.p = list(st.k), list(st.M), list(st.load), list(p2); w.run(range(m))
         rec('P4 incremental = scratch', w.k == st2.k and w.M == st2.M)
-    # Prop. 7: bounds of the MinSum algorithm
+    # bounds of the MinSum algorithm (Ranjan et al. 2025; Remark 3); keys 'P7a'/'P7b' kept for the stored results
     s0 = TA(I).solve(q); a0 = inc(I, s0.load)
     if sum(a0) > 0:
         rec('P7a max increase <= T-1', max(a0) <= I['T'] - 1)
@@ -57,7 +57,7 @@ for I in insts:
         J = dict(I, ties=strict); sj = TA(J).solve(q)
         rec('NEG weakly stable matching flagged as not SS', not strongly_stable(I, sj.M, q))
 
-# Theorem 5 on optimal augmentations from the ILP (MinMax and MinSum-Cost), and Remark 3 (cost bound)
+# Theorem 5 on optimal augmentations from the ILP (MinMax and MinSum-Cost), and the cost bound of the MinSum algorithm
 for n, seeds in ((100, 15), (400, 15), (1600, 5)):
     for s in range(seeds):
         I = gen_admission(n, 30000 + s); q = I['q']; s0 = TA(I).solve(q)

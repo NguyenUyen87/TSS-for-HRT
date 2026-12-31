@@ -1,5 +1,6 @@
 """Integer-program formulations, LNS-ILP, multi-start TLS, LP bounds and the lexicographic welfare program.
-  Model      : one builder for the compact ILP (form='compact', as in fs.ilp) or the aggregated big-M form (B8)
+  Model      : one builder for the integer program (1)-(3) of the article (form='cutoff'), its per-pair form (form='compact',
+               as in fs.ilp) and variants not reported in the article (form='chain', aggregated big-M form 'bigM', B8)
   B4         : LP relaxation (bound) and LP rounding -> TA -> TLS repair
   B6         : multi-start TLS from random thresholds (same total budget as 10 x TLS)
   E12        : LNS-ILP (fix the cut-off variables y of all programs outside a cluster of linked programs, re-solve)
@@ -14,7 +15,7 @@ INF = float('inf')
 
 # ======================================================================= model builder
 class Model:
-    """Compact model (1)-(3) of the paper, or the aggregated big-M variant (B8) without y variables:
+    """Integer program (1)-(3) of the article (form='cutoff'), its per-pair form ('compact'), or the aggregated big-M variant (B8) without y variables:
     sum_{r' in W_rh} x_{r'h} <= |W_rh| * B_rh, W_rh = applicants h ranks not above r."""
     def __init__(self, I, objective, form='compact'):
         import highspy
@@ -198,7 +199,7 @@ def multistart_tls(I, phi, budget, seed=0, spread=2, time_limit=INF, trace=None)
 
 # ======================================================================= E12: LNS-ILP
 def lns_ilp(I, phi, objective, start_p, time_budget=900, cluster=20, sub_limit=30, seed=0, trace=None, form='compact'):
-    """LNS-ILP (Supplementary Material, Algorithm S1). Each iteration: pick an overflowing program h0 with probability proportional
+    """LNS-ILP (not reported in the article). Each iteration: pick an overflowing program h0 with probability proportional
     to c(h0) * (n(h0) - q(h0)) for MinSum-Cost and to (n(h0) - q(h0))^2 for MinMax; grow the cluster K breadth-first
     from h0 by adding, in random order, the programs listed by the residents of the ties t-1, t, t+1 of each program
     in K (t = its last admitted tie) until |K| = cluster; fix y_{h,t} = [t <= last admitted tie] for h outside K;

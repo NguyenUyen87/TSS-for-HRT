@@ -1,6 +1,6 @@
-"""Methods of Threshold Space Search (Supplementary Material, Algorithm S2 and Table S13), all sharing one evaluator with an
+"""Methods of Threshold Space Search (baselines of Sect. 5.1 of the article, "Methods and budgets"; TLS-T is not reported in the article), all sharing one evaluator with an
 evaluation counter: TLS-T (targeted), simulated annealing, tabu search, ILS and threshold greedy.
-Raising moves are evaluated incrementally (Algorithm S3, Proposition 4), lowering moves from scratch.
+Raising moves are evaluated incrementally (fs.eval_raise, Proposition 4), lowering moves from scratch.
 
   method   neighbourhood N(p)                       acceptance A                              evaluation
   greedy   p + s e_h, s in {1,2,3}, random order     first improving move                      incremental
@@ -20,7 +20,7 @@ def scal(v):  # lexicographic tuple -> scalar in primary units (for SA acceptanc
     return v[0] + sum(x * 1e-4 ** (i + 1) for i, x in enumerate(v[1:]))
 
 class Searcher:
-    """State of Algorithm S2: the TA state of the current p, the best solution found and the evaluation budget.
+    """State of a threshold search: the TA state of the current p, the best solution found and the evaluation budget.
     Evaluates moves (h, s) with s in {+-1,+-2,+-3}: raises by resumption (lines 4-5), lowers from scratch
     (lines 6-7). No move is checked for stability or feasibility: every state is TA(G, q, p) (Lemma 1)."""
     def __init__(self, I, phi, budget, time_limit=float('inf')):
@@ -44,7 +44,7 @@ class Searcher:
     def evaluate(self, h, s):
         self.evals += 1
         if s > 0:
-            return eval_raise(self.I, self.st, h, s, self.phi)          # Algorithm S3
+            return eval_raise(self.I, self.st, h, s, self.phi)          # Proposition 4
         p2 = list(self.p); p2[h] += s
         return self.phi(self.I, TA(self.I).solve(p2).load)
 

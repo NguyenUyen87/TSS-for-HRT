@@ -1,4 +1,4 @@
-# Boundary-tie model, exact probability (article, eq. (7) and Fig. 3)
+# Boundary-tie model, exact probability (article, eq. (4) and Fig. 3)
 
     python e13_exact.py ../ext_2026-11-09/e13/e13_model.csv     # writes e13_model_exact.csv
 

@@ -1,4 +1,4 @@
-"""Instances calibrated to the 2026 national percentile tables and the 2026 scoring rules (Table 5 of the article; Supplementary Material, Sect. S6).
+"""Instances calibrated to the 2026 national percentile tables and the 2026 scoring rules (Sect. 5.4 and Table 5 of the article).
 usage: python nat26.py <variant: rule2026|g0.01|g0.25|prio_heavy> <nseeds> <ilp_limit> [n] [H]
 ASSUMPTIONS: applicants = whole exam population; each program uses one of the 5 combinations with official 2026
 percentile tables; scores of one applicant across combinations correlated (0.8 a + 0.6 eps); prestige U(0,1);

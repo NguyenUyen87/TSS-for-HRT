@@ -1,8 +1,8 @@
-"""Checks that the code implements Algorithms 1-2 of the article and Algorithms S2-S3 of the Supplementary Material as stated and reproduces the stored results.  usage: python test_algorithms.py [path/to/results] [nseeds]
+"""Checks that the code implements Algorithms 1-2 of the article, the incremental evaluation (Proposition 4) and the threshold searches as stated and reproduces the stored results.  usage: python test_algorithms.py [path/to/results] [nseeds]
   1. Running example (Example 2) and its trace table: p = q gives phi_max = (2,1,2); the move
      p(h1) <- 2, evaluated by EvalRaise, proposes one tie, moves one resident and gives (1,2,2).
   2. Algorithm 1 is order independent (Theorem 3): random initial worklist orders give the same state.
-  3. EvalRaise (Algorithm S3) equals a run from scratch and leaves the state unchanged (Proposition 4).
+  3. EvalRaise equals a run from scratch and leaves the state unchanged (Proposition 4).
   4. TLS (Algorithm 2) returns the same solution with incremental and with scratch evaluation.
   5. If a results folder is given: TLS, TLS-T, greedy, SA, tabu search and ILS reproduce the stored raw
      results of S1 and S2 (value and number of evaluations) exactly."""

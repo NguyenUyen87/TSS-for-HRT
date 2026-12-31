@@ -3,12 +3,13 @@
 Correspondence with the article:
   gen_admission ........ instance generator (Sect. 5.1)
   TA.run / TA.solve .... Algorithm 1, threshold algorithm with a worklist of hospitals
-  eval_raise ........... Algorithm S3, EvalRaise: incremental evaluation with an undo log (Proposition 4)
-  tls .................. Algorithm 2, threshold local search (TLS); TLS-T is meta.tls_t
-  phi_max, phi_cost .... lexicographic objectives phi_max and phi_cost (Sect. 3.1, Table 1)
-  ilp .................. integer program (1)-(3), model as written; ext2.Model has the other forms
-  transfer_ilp ......... capacity transfer (4)-(8), two stages, optional delta bound
-  strongly_stable ...... independent checker of Definition 1 (Sect. 5.1; Supplementary Material, Sect. S5)
+  eval_raise ........... EvalRaise: incremental evaluation with an undo log (Sect. 4.3, Proposition 4)
+  tls .................. Algorithm 2, threshold local search (TLS); TLS-T (meta.tls_t) is not reported in the article
+  phi_max, phi_cost .... lexicographic objectives phi_max and phi_cost (Sect. 4.3)
+  ilp .................. equivalent form of the integer program (1)-(3) with one constraint (3) for each acceptable pair
+                         (Sect. 5.1); the form written in the article (Sect. 4.4) is ext2.Model(form='cutoff')
+  transfer_ilp ......... capacity transfer (Sect. 4.4, Definition 2), two stages, optional delta bound
+  strongly_stable ...... independent checker of Definition 1 (Sect. 5.1)
 test_algorithms.py checks these functions against the article and against the stored raw results."""
 import math, random, time
 import numpy as np
@@ -18,7 +19,7 @@ def gen_admission(n, seed, g=0.25, H=None, lmin=3, lmax=6, spread=3.2, pscale=1.
     rng = np.random.default_rng(seed)
     H = H or max(1, n // 20)
     a = rng.normal(size=n)
-    combo = rng.integers(0, 5, size=H) % ncomb             # ncomb < 5: fewer subject combinations, same market (Supplementary Material, Sect. S7)
+    combo = rng.integers(0, 5, size=H) % ncomb             # ncomb < 5: fewer subject combinations, same market (not reported in the article)
     eps = rng.normal(size=(n, 5))
     bonus = rng.choice([0, .25, .5, .75], p=[.7, .15, .1, .05], size=n)
     raw = 21 + spread * (0.8 * a[:, None] + 0.6 * eps) + bonus[:, None]
@@ -99,7 +100,7 @@ class TA:
         self.p = list(p); self.run(range(self.I['m'])); return self
 
     def undo(self):
-        """Revert the changes recorded in the log, in reverse order (Algorithm S3, line 4)."""
+        """Revert the changes recorded in the log, in reverse order (eval_raise, line 4)."""
         k, M, load = self.k, self.M, self.load
         for typ, a, b in reversed(self.log):
             if typ == 0: k[a] = b
@@ -121,11 +122,11 @@ def phi_cost(I, load):
 def ta_scratch(I, p):
     return TA(I).solve(p)
 
-# ---------------------------------------------------------------- Algorithm S3: EvalRaise
+# ---------------------------------------------------------------- EvalRaise (Proposition 4)
 def eval_raise(I, st, h, s, phi):
     """phi of TA(G, q, p + s e_h), evaluated by resuming the final state `st` of TA(G, q, p) (Proposition 4).
     All hospitals other than h are stopped, so the resumed run starts with Q = {h}. Cost: O(1 + |E_Delta|)
-    for the resumed run and its undo, plus O(|H|) for phi, which is recomputed from the loads (Remark 4).
+    for the resumed run and its undo, plus O(|H|) for phi, which is recomputed from the loads.
     `st` is unchanged on return."""
     st.log = []; old = st.p[h]; st.p[h] = old + s              # line 1
     st.run([h])                                                # line 2
@@ -151,7 +152,7 @@ def tls(I, phi, incremental=True, steps=(1, 2, 3), time_limit=float('inf')):
             for s in steps:
                 pp = p[h] + s
                 if incremental:
-                    v = eval_raise(I, st, h, s, phi)                       # Algorithm S3
+                    v = eval_raise(I, st, h, s, phi)                       # Proposition 4
                 else:
                     p2 = p[:]; p2[h] = pp; v = phi(I, ta_scratch(I, p2).load)
                 evals += 1
@@ -161,7 +162,7 @@ def tls(I, phi, incremental=True, steps=(1, 2, 3), time_limit=float('inf')):
                 cur, h, pp = best; p[h] = pp; st.log = None; st.p[h] = pp; st.run([h])
             return dict(p=p, load=list(st.load), M=list(st.M), obj=cur, evals=evals)
         cur, h, pp = best; p[h] = pp
-        st.log = None; st.p[h] = pp; st.run([h])   # commit (Prop. 6)
+        st.log = None; st.p[h] = pp; st.run([h])   # commit (Proposition 4)
 
 # ---------------------------------------------------------------- independent checker
 def strongly_stable(I, M, qq):
@@ -243,7 +244,7 @@ def ilp(I, objective, time_limit=60, warm=None):
 
 # ---------------------------------------------------------------- capacity transfer (two-stage ILP), delta-bounded
 def transfer_ilp(I, delta=None, time_limit=60, form='compact'):
-    """form='cutoff': one fullness row per program, n_h >= q'_h - deg(h) * y_{h,L_h} (Proposition 10), instead of one per pair."""
+    """form='cutoff': one fullness row per program, n_h >= q'_h - deg(h) * y_{h,L_h} (as in (3) with q'_h for q(h), Sect. 4.4), instead of one per pair."""
     import highspy
     m, n = I['m'], I['n']; inf = highspy.kHighsInf
     E = [(r, h) for r in range(n) for h in I['rlist'][r]]
